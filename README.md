@@ -6,6 +6,12 @@
 
 > An agent skill that turns academic PDFs into evidence-checked notes and linked knowledge cards in your own Obsidian/Markdown vault. PDF parsing is done by [MinerU](https://github.com/opendatalab/MinerU), locally by default.
 
+## 使用说明视频
+
+[![初读演示：论文里的要点被标出，逐条写进笔记并注明页码。点击观看完整视频](docs/media/preview.gif)](https://github.com/cvnices8-byte/paper-first-read/blob/main/docs/media/usage.mp4)
+
+[观看完整视频](https://github.com/cvnices8-byte/paper-first-read/blob/main/docs/media/usage.mp4)（92 秒，中文字幕，无声音）：安装、初读、原文核对、精读、知识卡片。画面是示意，笔记内容取自真实论文的测试结果。
+
 ## 会得到什么
 
 ### 初读：每篇论文一条笔记
