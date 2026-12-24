@@ -1,0 +1,20 @@
+{
+  "name": "paper-first-read",
+  "interface": {
+    "displayName": "论文初读拆解"
+  },
+  "plugins": [
+    {
+      "name": "paper-first-read",
+      "source": {
+        "source": "local",
+        "path": "./plugins/paper-first-read"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

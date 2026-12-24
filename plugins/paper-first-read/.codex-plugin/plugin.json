@@ -1,0 +1,34 @@
+{
+  "name": "paper-first-read",
+  "version": "0.1.0",
+  "description": "论文初读拆解：用 MinerU 提取 PDF，提炼研究问题、方法、数据、模型、发现与作者自述局限，逐条核对原文后存入 Obsidian/Markdown 知识库",
+  "author": {
+    "name": "paper-first-read contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "papers",
+    "research",
+    "obsidian",
+    "zotero",
+    "mineru",
+    "literature-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "论文初读拆解",
+    "shortDescription": "把论文 PDF 拆解成可核对的知识库笔记",
+    "longDescription": "论文初读拆解：用 MinerU 提取 PDF，提炼研究问题、方法、数据、模型、发现与作者自述局限，逐条核对原文后存入 Obsidian/Markdown 知识库",
+    "developerName": "paper-first-read contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "拆解这篇论文，存进我的知识库"
+    ]
+  },
+  "homepage": "https://github.com/cvnices8-byte/paper-first-read",
+  "repository": "https://github.com/cvnices8-byte/paper-first-read"
+}

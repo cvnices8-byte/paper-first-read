@@ -1,0 +1,15 @@
+{
+  "name": "paper-first-read",
+  "owner": {
+    "name": "paper-first-read contributors"
+  },
+  "description": "论文初读拆解插件",
+  "plugins": [
+    {
+      "name": "paper-first-read",
+      "source": "./plugins/paper-first-read",
+      "description": "论文初读拆解：用 MinerU 提取 PDF，提炼研究问题、方法、数据、模型、发现与作者自述局限，逐条核对原文后存入 Obsidian/Markdown 知识库",
+      "category": "research"
+    }
+  ]
+}
