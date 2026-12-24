@@ -8,9 +8,9 @@
 
 ## 使用说明视频
 
-[![初读演示：论文里的要点被标出，逐条写进笔记并注明页码。点击观看完整视频](docs/media/preview.gif)](https://github.com/cvnices8-byte/paper-first-read/blob/main/docs/media/usage.mp4)
+![使用说明视频：依次演示安装、初读、原文核对、精读和知识卡片](docs/media/usage.gif)
 
-[观看完整视频](https://github.com/cvnices8-byte/paper-first-read/blob/main/docs/media/usage.mp4)（92 秒，中文字幕，无声音）：安装、初读、原文核对、精读、知识卡片。画面是示意，笔记内容取自真实论文的测试结果。
+全长 92 秒，中文文字讲解，无声音。想暂停或看高清版，可以[下载 MP4](https://github.com/cvnices8-byte/paper-first-read/raw/main/docs/media/usage.mp4)（3 MB）。画面是示意，笔记内容取自真实论文的测试结果。
 
 ## 会得到什么
 
