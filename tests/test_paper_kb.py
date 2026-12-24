@@ -230,7 +230,10 @@ class Package(unittest.TestCase):
     def test_manifests_agree(self):
         base = ROOT / "plugins" / "paper-first-read"
         v = {json.loads((base / d / "plugin.json").read_text(encoding="utf-8"))["version"] for d in (".claude-plugin", ".codex-plugin")}
-        self.assertEqual(v, {pk.VERSION})
+        dsh = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(v | {dsh["version"]}, {pk.VERSION})
+        # DeepSeek Harness refuses a package without this declaration.
+        self.assertTrue((ROOT / dsh["dsh"]["bundle"]["patch"]).exists() and (ROOT / dsh["main"]).exists())
         for f in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
             json.loads((ROOT / f).read_text(encoding="utf-8"))
         head = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---")[1]

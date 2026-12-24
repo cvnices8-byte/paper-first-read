@@ -25,7 +25,7 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 STATE = ".paper-first-read"
 BEGIN = "<!-- PFR:BEGIN 自动生成区：重新拆解会覆盖这里，个人笔记请写在下方 -->"
 END = "<!-- PFR:END -->"

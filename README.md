@@ -37,7 +37,7 @@ python3 install.py --dry-run  # 只看会装到哪里
 | Claude Code | `~/.claude/skills/` | `/plugin marketplace add cvnices8-byte/paper-first-read`，再 `/plugin install paper-first-read@paper-first-read` |
 | Claude 应用 | — | 上传 [`dist/paper-first-read.skill`](dist/paper-first-read.skill) |
 | ChatGPT / Codex | `~/.agents/skills/` | `codex plugin marketplace add cvnices8-byte/paper-first-read`，再 `codex plugin add paper-first-read@paper-first-read` |
-| DeepSeek Harness | `~/.agents/skills/` | — |
+| DeepSeek Harness | `~/.agents/skills/` | 插件页 → 添加插件，填 `https://github.com/cvnices8-byte/paper-first-read` |
 | Google Antigravity | `~/.gemini/config/skills/` | — |
 
 只想在某个知识库里用：`python3 install.py --project "<知识库文件夹>"`。
@@ -79,6 +79,7 @@ plugins/paper-first-read/
     references/mineru.md                MinerU 设置
     scripts/paper_kb.py                 提取、核对、写入
 install.py                              安装脚本
+package.json dsh/ locale/               DeepSeek Harness 组合包
 dist/paper-first-read.skill             Claude 应用用的技能包
 tests/                                  自动测试：python3 -m unittest discover -s tests
 ```

@@ -1,0 +1,27 @@
+{
+  "name": "dsh-paper-first-read",
+  "version": "0.1.1",
+  "description": "论文初读拆解：把论文 PDF 变成可核对的知识库笔记（DeepSeek Harness 组合包）",
+  "type": "module",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh",
+    "locale",
+    "plugins/paper-first-read/skills"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cvnices8-byte/paper-first-read.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  }
+}
