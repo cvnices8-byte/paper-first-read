@@ -10,7 +10,7 @@
 
 ![使用说明视频：依次演示安装、初读、原文核对、精读和知识卡片](docs/media/usage.gif)
 
-全长 92 秒，中文文字讲解，无声音。想暂停或看高清版，可以[下载 MP4](https://github.com/cvnices8-byte/paper-first-read/raw/main/docs/media/usage.mp4)（3 MB）。画面是示意，笔记内容取自真实论文的测试结果。
+手绘动画，全长 86 秒，中文文字讲解，无声音。想暂停或看高清版，可以[下载 MP4](https://github.com/cvnices8-byte/paper-first-read/raw/main/docs/media/usage.mp4)（9 MB）。画面是示意，笔记内容取自真实论文的测试结果。
 
 ## 会得到什么
 
