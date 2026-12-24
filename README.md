@@ -1,14 +1,14 @@
-# paper-first-read · 论文初读拆解
+# paper-first-read · 论文初读与精读
 
-把一篇论文 PDF 交给你正在用的智能体，它会读完、拆解，并把结构固定的笔记直接存进你的 Obsidian 或 Markdown 知识库。**每条结论都带页码和原文依据，在论文里找不到依据的内容不会写进笔记。**
+把一篇论文 PDF 交给你正在用的智能体，它会读完、拆解，并把结构固定的笔记直接存进你的 Obsidian 或 Markdown 知识库。**论文内容都带页码和原文依据，找不到依据的不会写进笔记。** 初读之后，还可以挑重要的论文精读，汇成跨论文的知识卡片。
 
 同一份技能可以用在 Claude、ChatGPT / Codex、Google Antigravity 和 DeepSeek Harness 上。
 
-> An agent skill that turns academic PDFs into evidence-checked first-read notes in your own Obsidian/Markdown vault. PDF parsing is done by [MinerU](https://github.com/opendatalab/MinerU), locally by default.
+> An agent skill that turns academic PDFs into evidence-checked notes and linked knowledge cards in your own Obsidian/Markdown vault. PDF parsing is done by [MinerU](https://github.com/opendatalab/MinerU), locally by default.
 
 ## 会得到什么
 
-每篇论文一条笔记，固定包含：
+### 初读：每篇论文一条笔记
 
 - 题目、作者、期刊、年份、DOI
 - 研究问题、方法与研究设计、数据与样本、模型、主要发现
@@ -17,6 +17,14 @@
 - 一块“我的笔记”，重新拆解时不会被覆盖
 
 另外自动更新三个汇总：`论文总览.md`、`文献矩阵.csv`（可用 Excel 打开）、`论文库.base`（Obsidian 数据库视图）。
+
+### 精读：只针对你选中的论文
+
+- **精读笔记**：核心主张、论证链、变量、公式、识别策略、复现要点、图表解读
+- **质疑、对你研究的用处、思考题**：统一标明是 AI 判断，与作者的说法分开
+- **知识卡片**：概念、方法、变量与数据、争议。不同论文讲到同一个东西时，自动汇到同一张卡片
+- **跨论文归纳**：一张卡片有两篇以上论文时，可以整理一致、分歧和空白，每条都注明来自哪几篇
+- **知识地图**：`知识地图.md` 列出全部卡片，以及哪些等待归纳
 
 ## 需要什么
 
@@ -50,6 +58,8 @@ python3 install.py --dry-run  # 只看会装到哪里
 
 - “拆解这篇论文，存进我的知识库：`~/Downloads/xxx.pdf`”
 - “处理知识库里的新论文”
+- “精读这篇”；或在 Obsidian 里把笔记的 `status` 改成“待精读”，再说“处理待精读”
+- “给‘管理层语调’这张卡片做跨论文归纳”
 
 第一次会问你知识库文件夹在哪里。如果你用 Zotero，告诉它 Zotero 数据文件夹的位置，题录会更准，笔记里也会有跳回 Zotero 的链接。插件只读取 Zotero，不会写入。
 
@@ -66,7 +76,9 @@ python3 install.py --dry-run  # 只看会装到哪里
 
 保存前，脚本会检查每条依据是否真的出现在论文里，更正页码，并标出论文中没有出现过的数字。
 
-它**不能**判断概括是否准确，也不能发现漏读。这是初读笔记，引用前仍要看原文。
+它**不能**判断概括是否准确，也不能发现漏读。标为“AI 判断”的质疑和跨论文归纳没有原文可核对，需要你自己把关。引用前仍要看原文。
+
+精读依赖公式和表格，默认要求先用 MinerU 高质量解析。精读的用量明显高于初读，建议一次只做几篇。
 
 ## 目录
 
@@ -75,9 +87,10 @@ plugins/paper-first-read/
   .claude-plugin/ .codex-plugin/        各平台的插件清单
   skills/paper-first-read/
     SKILL.md                            给智能体的工作流程
-    references/extraction-guide.md      每一栏写什么（可以按自己的学科修改）
+    references/extraction-guide.md      初读每一栏写什么（可以按自己的学科修改）
+    references/deep-read.md             精读标准与知识卡片规则
     references/mineru.md                MinerU 设置
-    scripts/paper_kb.py                 提取、核对、写入
+    scripts/paper_kb.py                 提取、核对、写入、汇总卡片
 install.py                              安装脚本
 package.json dsh/ locale/               DeepSeek Harness 组合包
 dist/paper-first-read.skill             Claude 应用用的技能包

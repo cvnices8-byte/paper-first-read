@@ -1,7 +1,7 @@
 {
   "name": "paper-first-read",
-  "version": "0.1.1",
-  "description": "论文初读拆解：用 MinerU 提取 PDF，提炼研究问题、方法、数据、模型、发现与作者自述局限，逐条核对原文后存入 Obsidian/Markdown 知识库",
+  "version": "0.2.0",
+  "description": "论文初读与精读：用 MinerU 提取 PDF，拆解研究问题、方法、论证与图表，逐条核对原文，汇成 Obsidian/Markdown 知识库里的笔记和知识卡片",
   "author": {
     "name": "paper-first-read contributors"
   },
@@ -16,9 +16,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "论文初读拆解",
+    "displayName": "论文初读与精读",
     "shortDescription": "把论文 PDF 拆解成可核对的知识库笔记",
-    "longDescription": "论文初读拆解：用 MinerU 提取 PDF，提炼研究问题、方法、数据、模型、发现与作者自述局限，逐条核对原文后存入 Obsidian/Markdown 知识库",
+    "longDescription": "论文初读与精读：用 MinerU 提取 PDF，拆解研究问题、方法、论证与图表，逐条核对原文，汇成 Obsidian/Markdown 知识库里的笔记和知识卡片",
     "developerName": "paper-first-read contributors",
     "category": "Productivity",
     "capabilities": [

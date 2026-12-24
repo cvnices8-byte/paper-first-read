@@ -157,6 +157,106 @@ class Checks(Base):
             self.assertIn(k, out)
 
 
+def deep(**kw):
+    d = {
+        "thesis": [item("部件提高产出。", 3, "Widgets raise output by 12.5 percent")],
+        "argument": [dict(item("样本足够长。", 2, "from 2010 to 2020"), assumption="样本有代表性")],
+        "equations": [dict(item("产出方程。", 1, "whether widgets raise output"), latex="$$y = bx$$")],
+        "critique": [{"text": "只有一个国家。", "basis": "第 3 页"}], "questions": ["能推广吗？"],
+        "cards": [dict(item("部件用于提高产出。", 1, "We ask whether widgets raise output"), type="concept", name="部件", aliases=["Widget"], related=["产出"])],
+    }
+    d.update(kw)
+    return d
+
+
+class Deep(Base):
+    def setUp(self):
+        super().setUp()
+        self.run_("extract", self.pdf, "--kb", self.root)
+        self.save(paper())
+
+    def deep_save(self, d, pdf=None, code=0):
+        f = self.root / "deep.json"
+        f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        return self.run_("deep-save", pdf or self.pdf, "--kb", self.root, "--json-file", f, code=code)
+
+    def second(self):
+        p = self.root / "论文原文" / "b.pdf"
+        p.write_bytes(b"%PDF second")
+        self.run_("extract", p, "--kb", self.root)
+        f = self.root / "y.json"
+        f.write_text(json.dumps(paper(title="A Study of Widgets II", doi=""), ensure_ascii=False), encoding="utf-8")
+        self.run_("save", p, "--kb", self.root, "--json-file", f)
+        return p
+
+    def read(self, rel):
+        return (self.root / rel).read_text(encoding="utf-8")
+
+    def test_queue_note_status_and_links(self):
+        n = self.note()
+        n.write_text(n.read_text(encoding="utf-8").replace('status: "已初读"', "status: 待精读"), encoding="utf-8")
+        self.assertIn("1 篇", self.run_("pending", "--deep", "--kb", self.root))
+        self.run_("deep", n, "--kb", self.root)
+        self.deep_save(deep())
+        t = n.read_text(encoding="utf-8")
+        self.assertIn('status: "已精读"', t)
+        self.assertIn("精读笔记]]", t)
+        d = next((self.root / "精读笔记").glob("*.md")).read_text(encoding="utf-8")
+        for s in ("隐含假设（AI 判断）：样本有代表性", "$$\ny = bx\n$$", "质疑与批判（AI 判断）", "概念：部件"):
+            self.assertIn(s, d)
+        self.assertIn("部件", self.read("知识地图.md"))
+
+    def test_quick_text_needs_consent(self):
+        pk.mineru_extract = lambda pdf, engine, wait: ({**PAGES, 4: "x" * 3000}, "mineru-flash")
+        self.run_("extract", self.pdf, "--kb", self.root, "--engine", "flash")
+        self.assertIn("--allow-quick", self.run_("deep", self.pdf, "--kb", self.root, code=3))
+        self.run_("deep", self.pdf, "--kb", self.root, "--allow-quick")
+
+    def test_invented_content_writes_nothing(self):
+        self.deep_save(deep(cards=[dict(item("假的。", 1, "Widgets are always harmful"), type="concept", name="部件")]), code=2)
+        self.assertFalse((self.root / "知识卡片").exists() or (self.root / "精读笔记").exists())
+
+    def test_cards_merge_move_and_synthesis(self):
+        self.deep_save(deep())
+        p = self.second()
+        alias = [dict(item("又一篇。", 1, "We ask whether widgets raise output"), type="concept", name="widget")]
+        self.assertIn("跨论文归纳", self.deep_save(deep(cards=alias), p))
+        card = self.root / "知识卡片" / "概念" / "部件.md"
+        self.assertEqual(len(list((self.root / "知识卡片").rglob("*.md"))), 1)
+        card.write_text(card.read_text(encoding="utf-8") + "我的话\n", encoding="utf-8")
+        moved = self.root / "知识卡片" / "改名.md"
+        card.rename(moved)
+        self.run_("cards", "部件", "--kb", self.root)
+        draft = next((self.root / pk.STATE / "synth").glob("*.draft.json"))
+        ids = [s[:8] for s in json.loads(self.read(f"{pk.STATE}/state.json"))["papers"]]
+
+        def points(*papers):
+            draft.write_text(json.dumps({"points": [{"kind": "一致", "text": "都提高产出。", "papers": list(papers)}]}), encoding="utf-8")
+        points(ids[0])
+        self.run_("synth", "部件", "--kb", self.root, code=2)
+        points(ids[0], "deadbeef")
+        self.run_("synth", "部件", "--kb", self.root, code=2)
+        points(*ids)
+        self.run_("synth", "Widget", "--kb", self.root)
+        t = moved.read_text(encoding="utf-8")
+        self.assertFalse(card.exists())
+        for s in ("我的话", "都提高产出。", "papers: 2"):
+            self.assertIn(s, t)
+        # The second paper no longer uses the card: the note stays, the synthesis built on both papers goes.
+        self.deep_save(deep(cards=[]), p)
+        t = moved.read_text(encoding="utf-8")
+        self.assertIn("我的话", t)
+        self.assertNotIn("都提高产出。", t)
+
+    def test_first_read_can_be_redone_after_deep(self):
+        self.deep_save(deep())
+        self.run_("extract", self.pdf, "--kb", self.root, "--force")
+        self.run_("index", "--kb", self.root)
+        self.assertIn("部件提高产出", self.read("论文总览.md"))
+        self.save(paper(summary="新的概括。"))
+        self.assertIn("精读笔记]]", self.note().read_text(encoding="utf-8"))
+
+
 class Zotero(Base):
     def test_lookup_is_read_only(self):
         z = self.root.parent / "Zotero"
@@ -190,11 +290,11 @@ class Zotero(Base):
 
 class MinerU(unittest.TestCase):
     def setUp(self):
-        self.old = pk.run_mineru, pk.shutil.which
-        pk.shutil.which = lambda n: "/x/" + n
+        self.old = pk.run_mineru, pk.find_exe
+        pk.find_exe = lambda n: "/x/" + n
 
     def tearDown(self):
-        pk.run_mineru, pk.shutil.which = self.old
+        pk.run_mineru, pk.find_exe = self.old
 
     def fake(self, *replies):
         self.calls, it = [], iter(replies)

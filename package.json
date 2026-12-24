@@ -1,7 +1,7 @@
 {
   "name": "dsh-paper-first-read",
-  "version": "0.1.1",
-  "description": "论文初读拆解：把论文 PDF 变成可核对的知识库笔记（DeepSeek Harness 组合包）",
+  "version": "0.2.0",
+  "description": "论文初读与精读：把论文 PDF 变成可核对的笔记和知识卡片（DeepSeek Harness 组合包）",
   "type": "module",
   "main": "./dsh/index.js",
   "exports": {
